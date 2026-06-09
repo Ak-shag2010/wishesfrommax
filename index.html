@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Shaganaa 🌌</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&family=Raleway:ital,wght@0,300;0,400;0,500;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --void:#04020F;
+  --deep:#080418;
+  --nebula1:#1A0835;
+  --nebula2:#0A1540;
+  --purple:#6C3FC5;
+  --violet:#9B5DE5;
+  --lavender:#C8A8F9;
+  --blue:#2D7DD2;
+  --cyan:#00C2E0;
+  --pink:#F72585;
+  --rose:#FF6B9D;
+  --gold:#FFD700;
+  --white:#F0EEFF;
+}
+html{scroll-behavior:smooth}
+body{background:var(--void);color:var(--white);font-family:'EB Garamond',serif;overflow-x:hidden;cursor:none}
+
+/* ── CUSTOM CURSOR ── */
+#cursor{position:fixed;width:12px;height:12px;border-radius:50%;background:var(--lavender);pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s;mix-blend-mode:screen}
+#cursor-trail{position:fixed;width:30px;height:30px;border-radius:50%;border:1px solid rgba(200,168,249,0.4);pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:left .08s,top .08s}
+
+/* ── CANVAS ── */
+#cosmos-canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* ── SECTIONS ── */
+section{position:relative;z-index:10}
+
+/* ══════════ HERO ══════════ */
+#hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:2rem;
+  position:relative;overflow:hidden;
+}
+.hero-nebula{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 30% 40%, rgba(108,63,197,0.25) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 70% 60%, rgba(45,125,210,0.2) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(247,37,133,0.08) 0%, transparent 50%);
+  z-index:1;animation:nebula-shift 12s ease-in-out infinite alternate;
+}
+@keyframes nebula-shift{
+  0%{transform:scale(1) rotate(0deg)}
+  100%{transform:scale(1.1) rotate(3deg)}
+}
+.hero-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 30%,rgba(4,2,15,0.85) 100%);z-index:2}
+
+.hero-content{position:relative;z-index:10}
+
+.hero-eyebrow{
+  font-family:'Raleway',sans-serif;font-size:.65rem;letter-spacing:.5em;text-transform:uppercase;
+  color:var(--cyan);opacity:0;transform:translateY(20px);
+  animation:rise .8s ease forwards .3s;margin-bottom:1.5rem;
+}
+.hero-name{
+  font-family:'Cinzel Decorative',cursive;
+  font-size:clamp(2.8rem,10vw,8rem);
+  font-weight:700;line-height:1;
+  background:linear-gradient(135deg,var(--lavender) 0%,var(--cyan) 40%,var(--violet) 80%,var(--rose) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  opacity:0;transform:translateY(30px);
+  animation:rise 1.2s cubic-bezier(.22,1,.36,1) forwards .6s;
+  filter:drop-shadow(0 0 40px rgba(155,93,229,0.5));
+  margin-bottom:.5rem;
+}
+.hero-nick{
+  font-family:'Cinzel',serif;font-size:clamp(.9rem,2.5vw,1.3rem);
+  color:var(--lavender);letter-spacing:.3em;
+  opacity:0;animation:rise .8s ease forwards 1.2s;
+  margin-bottom:2rem;
+}
+.hero-date-badge{
+  display:inline-block;
+  border:1px solid rgba(200,168,249,0.3);padding:.5rem 2rem;
+  font-family:'Raleway',sans-serif;font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;
+  color:var(--lavender);opacity:0;animation:rise .8s ease forwards 1.5s;
+  background:rgba(108,63,197,0.1);backdrop-filter:blur(4px);
+  margin-bottom:2.5rem;
+}
+.hero-quote{
+  font-style:italic;font-size:clamp(1rem,2vw,1.25rem);
+  color:rgba(240,238,255,.8);max-width:500px;margin:0 auto 3rem;
+  line-height:1.8;opacity:0;animation:rise .8s ease forwards 1.8s;
+}
+.scroll-hint{
+  position:absolute;bottom:40px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  font-family:'Raleway',sans-serif;font-size:.6rem;letter-spacing:.35em;text-transform:uppercase;
+  color:var(--lavender);opacity:0;animation:rise 1s ease forwards 2.5s;
+}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--violet),transparent);animation:scroll-bob 2s ease-in-out infinite}
+@keyframes scroll-bob{0%,100%{opacity:.3;transform:scaleY(1)}50%{opacity:1;transform:scaleY(1.2)}}
+@keyframes rise{to{opacity:1;transform:translateY(0)}}
+
+/* shooting stars */
+.shooting-star{
+  position:fixed;height:1px;background:linear-gradient(90deg,transparent,var(--lavender),transparent);
+  border-radius:1px;pointer-events:none;z-index:3;opacity:0;
+  animation:shoot var(--dur) linear infinite var(--delay);
+}
+@keyframes shoot{
+  0%{opacity:0;transform:translateX(-100px) translateY(0)}
+  5%{opacity:1}
+  95%{opacity:1}
+  100%{opacity:0;transform:translateX(calc(100vw + 200px)) translateY(var(--dy))}
+}
+
+/* ══════════ SECTION COMMON ══════════ */
+.section-wrap{max-width:900px;margin:0 auto;padding:0 2rem}
+.section-tag{
+  font-family:'Raleway',sans-serif;font-size:.6rem;letter-spacing:.5em;text-transform:uppercase;
+  color:var(--cyan);text-align:center;margin-bottom:1rem;
+  display:flex;align-items:center;justify-content:center;gap:1rem;
+}
+.section-tag::before,.section-tag::after{
+  content:'';flex:1;max-width:80px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan));
+}
+.section-tag::after{background:linear-gradient(90deg,var(--cyan),transparent)}
+.section-h{
+  font-family:'Cinzel',serif;font-size:clamp(1.6rem,4vw,2.8rem);
+  text-align:center;margin-bottom:1rem;
+  background:linear-gradient(120deg,var(--lavender),var(--cyan));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.section-sub{
+  font-style:italic;font-size:1.05rem;color:rgba(240,238,255,.7);
+  text-align:center;max-width:560px;margin:0 auto 3.5rem;line-height:1.8;
+}
+
+/* ══════════ COUNTDOWN ══════════ */
+#countdown{padding:5rem 2rem;background:linear-gradient(180deg,var(--void) 0%,var(--deep) 100%)}
+.clock{display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;margin-top:2rem}
+.clock-unit{display:flex;flex-direction:column;align-items:center;gap:.4rem}
+.clock-num{
+  font-family:'Cinzel Decorative',cursive;font-size:clamp(2.5rem,8vw,5rem);
+  color:var(--lavender);line-height:1;
+  text-shadow:0 0 30px rgba(200,168,249,0.5);
+  transition:transform .15s ease;min-width:1.6ch;text-align:center;
+}
+.clock-label{font-family:'Raleway',sans-serif;font-size:.55rem;letter-spacing:.4em;text-transform:uppercase;color:var(--violet);opacity:.8}
+.clock-sep{font-family:'Cinzel Decorative',cursive;font-size:3.5rem;color:var(--violet);opacity:.4;align-self:flex-start;padding-top:.1em}
+.bday-message{
+  display:none;font-family:'Cinzel Decorative',cursive;font-size:clamp(1.5rem,5vw,3rem);
+  text-align:center;
+  background:linear-gradient(135deg,var(--gold),var(--rose),var(--lavender));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:bday-glow 2s ease-in-out infinite alternate;
+}
+@keyframes bday-glow{
+  0%{filter:drop-shadow(0 0 10px rgba(255,215,0,.3))}
+  100%{filter:drop-shadow(0 0 40px rgba(255,107,157,.8))}
+}
+
+/* ══════════ MEMORIES ORBIT ══════════ */
+#memories{padding:6rem 2rem;background:radial-gradient(ellipse at 50% 50%,#0E0530 0%,var(--void) 70%)}
+.orbit-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:1.5rem;margin-top:2rem;
+}
+.mem-card{
+  background:rgba(108,63,197,0.08);
+  border:1px solid rgba(200,168,249,0.15);
+  padding:2rem 1.5rem;text-align:center;
+  position:relative;overflow:hidden;
+  transition:transform .4s cubic-bezier(.34,1.56,.64,1),border-color .4s,box-shadow .4s;
+  cursor:pointer;
+  opacity:0;transform:translateY(40px) scale(.95);
+}
+.mem-card.visible{animation:card-pop .7s cubic-bezier(.34,1.56,.64,1) forwards}
+@keyframes card-pop{to{opacity:1;transform:translateY(0) scale(1)}}
+.mem-card::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 0%,rgba(155,93,229,0.15),transparent 70%);
+  opacity:0;transition:opacity .4s;
+}
+.mem-card:hover{transform:translateY(-8px) scale(1.03);border-color:rgba(200,168,249,.4);box-shadow:0 20px 60px rgba(108,63,197,.3),0 0 0 1px rgba(200,168,249,.1)}
+.mem-card:hover::before{opacity:1}
+.mem-icon{font-size:2.8rem;margin-bottom:1rem;display:block}
+.mem-title{font-family:'Cinzel',serif;font-size:1rem;color:var(--lavender);margin-bottom:.5rem}
+.mem-text{font-size:.9rem;font-style:italic;color:rgba(240,238,255,.65);line-height:1.7}
+.mem-card .glow-dot{
+  position:absolute;top:1rem;right:1rem;width:6px;height:6px;border-radius:50%;
+  background:var(--cyan);box-shadow:0 0 8px var(--cyan);
+  animation:dot-pulse 2s ease-in-out infinite;
+}
+@keyframes dot-pulse{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.5);opacity:1}}
+
+/* ══════════ CAKE SECTION ══════════ */
+#cake-section{
+  padding:6rem 2rem;
+  background:radial-gradient(ellipse at 50% 50%,#0A0825 0%,var(--void) 80%);
+  text-align:center;
+}
+.cake-area{position:relative;display:inline-block;margin:2rem auto;cursor:pointer}
+#cake-svg{display:block;margin:0 auto;filter:drop-shadow(0 10px 40px rgba(108,63,197,.4))}
+
+.cake-instruction{
+  font-family:'Raleway',sans-serif;font-size:.8rem;letter-spacing:.2em;
+  color:var(--lavender);opacity:.8;margin-top:1rem;
+  transition:opacity .4s;
+}
+.blow-btn{
+  display:none;
+  margin:1.5rem auto 0;padding:.9rem 3rem;
+  background:linear-gradient(135deg,var(--purple),var(--blue));
+  border:none;border-radius:50px;color:var(--white);
+  font-family:'Cinzel',serif;font-size:1rem;letter-spacing:.1em;
+  cursor:pointer;transition:transform .3s,box-shadow .3s;
+  box-shadow:0 0 20px rgba(108,63,197,.4);
+}
+.blow-btn:hover{transform:scale(1.05);box-shadow:0 0 40px rgba(108,63,197,.7)}
+.wish-after{display:none;font-style:italic;font-size:1.1rem;color:var(--lavender);margin-top:1.5rem;animation:rise .8s ease forwards}
+
+/* ══════════ WISH WELL ══════════ */
+#wish-well{padding:6rem 2rem;background:linear-gradient(180deg,var(--void) 0%,#07031A 100%)}
+.well-wrap{max-width:600px;margin:0 auto}
+.well-box{
+  background:rgba(45,125,210,0.08);
+  border:1px solid rgba(45,125,210,.25);
+  padding:3rem;position:relative;overflow:hidden;
+}
+.well-box::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+}
+.wish-input-wrap{position:relative;margin-bottom:1.5rem}
+#wish-input{
+  width:100%;background:rgba(255,255,255,.05);
+  border:1px solid rgba(200,168,249,.2);
+  color:var(--white);font-family:'EB Garamond',serif;font-size:1.1rem;font-style:italic;
+  padding:1.2rem 1.5rem;resize:none;outline:none;
+  transition:border-color .3s,box-shadow .3s;line-height:1.7;
+  border-radius:4px;
+}
+#wish-input::placeholder{color:rgba(200,168,249,.4);font-style:italic}
+#wish-input:focus{border-color:rgba(200,168,249,.5);box-shadow:0 0 20px rgba(108,63,197,.2)}
+.send-wish-btn{
+  width:100%;padding:1rem;
+  background:linear-gradient(135deg,var(--purple) 0%,var(--blue) 100%);
+  border:none;color:var(--white);font-family:'Cinzel',serif;font-size:.9rem;letter-spacing:.15em;text-transform:uppercase;
+  cursor:pointer;transition:transform .3s,box-shadow .3s;border-radius:4px;
+}
+.send-wish-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(108,63,197,.5)}
+.sent-wishes{margin-top:2rem}
+.sent-wish-item{
+  display:flex;align-items:flex-start;gap:.8rem;padding:.8rem 0;
+  border-bottom:1px solid rgba(200,168,249,.08);font-style:italic;
+  color:rgba(240,238,255,.75);font-size:.95rem;line-height:1.7;
+  animation:rise .5s ease forwards;
+}
+.wish-star{color:var(--cyan);font-size:1rem;flex-shrink:0;margin-top:.15rem}
+
+/* ══════════ LETTER ══════════ */
+#letter{padding:6rem 2rem;background:radial-gradient(ellipse at 30% 50%,#12083A 0%,var(--void) 70%)}
+.letter-paper{
+  max-width:680px;margin:0 auto;
+  background:linear-gradient(135deg,rgba(108,63,197,.08),rgba(45,125,210,.06));
+  border:1px solid rgba(200,168,249,.15);
+  padding:4rem;position:relative;overflow:hidden;
+}
+.letter-paper::before,.letter-paper::after{
+  content:'';position:absolute;
+  border:1px solid rgba(200,168,249,.08);
+  inset:12px;pointer-events:none;
+}
+.letter-paper::after{inset:18px}
+.letter-corner{
+  position:absolute;width:30px;height:30px;
+}
+.letter-corner.tl{top:8px;left:8px;border-top:1px solid var(--violet);border-left:1px solid var(--violet);opacity:.5}
+.letter-corner.tr{top:8px;right:8px;border-top:1px solid var(--violet);border-right:1px solid var(--violet);opacity:.5}
+.letter-corner.bl{bottom:8px;left:8px;border-bottom:1px solid var(--violet);border-left:1px solid var(--violet);opacity:.5}
+.letter-corner.br{bottom:8px;right:8px;border-bottom:1px solid var(--violet);border-right:1px solid var(--violet);opacity:.5}
+.letter-date{font-family:'Raleway',sans-serif;font-size:.65rem;letter-spacing:.35em;text-transform:uppercase;color:var(--cyan);text-align:right;margin-bottom:2rem;opacity:.7}
+.letter-salutation{font-family:'Cinzel',serif;font-size:1.4rem;color:var(--lavender);margin-bottom:1.5rem}
+.letter-body{font-size:1.05rem;line-height:2;color:rgba(240,238,255,.85)}
+.letter-body p{margin-bottom:1.2em}
+.letter-body em{color:var(--lavender);font-style:italic}
+.letter-sign{font-family:'Cinzel',serif;font-style:italic;font-size:1.2rem;color:var(--violet);text-align:right;margin-top:2rem}
+
+/* ══════════ FINAL WISH ══════════ */
+#final{padding:8rem 2rem;text-align:center;background:radial-gradient(ellipse at 50% 100%,#1A0835 0%,var(--void) 60%)}
+.final-name{
+  font-family:'Cinzel Decorative',cursive;font-size:clamp(2rem,8vw,6rem);
+  background:linear-gradient(135deg,var(--gold) 0%,var(--rose) 40%,var(--lavender) 80%,var(--cyan) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 0 30px rgba(200,168,249,.4));
+  line-height:1.2;margin-bottom:1.5rem;
+}
+.final-p{font-style:italic;font-size:clamp(1rem,2vw,1.25rem);color:rgba(240,238,255,.8);max-width:560px;margin:0 auto 1.5rem;line-height:1.9}
+.final-sign{font-family:'Cinzel',serif;font-size:1.4rem;color:var(--lavender);margin-top:3rem;letter-spacing:.1em}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.22,1,.36,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* floating music notes */
+.music-note{
+  position:fixed;font-size:var(--ns);pointer-events:none;z-index:100;opacity:0;
+  animation:note-float var(--nd) ease forwards var(--ndelay);
+  color:var(--lavender);
+}
+@keyframes note-float{
+  0%{opacity:0;transform:translate(0,0) rotate(0deg) scale(.5)}
+  20%{opacity:.8}
+  80%{opacity:.6}
+  100%{opacity:0;transform:translate(var(--nx),var(--ny)) rotate(var(--nr)) scale(1.2)}
+}
+
+/* ══ CONFETTI ══ */
+.conf{position:fixed;pointer-events:none;z-index:9999;border-radius:var(--cr);animation:conf-fall var(--cd) ease-in forwards}
+@keyframes conf-fall{
+  0%{opacity:1;transform:translateY(-10px) rotate(0deg) translateX(0)}
+  100%{opacity:0;transform:translateY(100vh) rotate(var(--cr2)) translateX(var(--cx))}
+}
+
+@media(max-width:600px){
+  .letter-paper{padding:2rem}
+  .well-box{padding:2rem}
+  .clock{gap:.8rem}
+  .clock-sep{font-size:2.5rem}
+}
+</style>
+</head>
+<body>
+<div id="cursor"></div>
+<div id="cursor-trail"></div>
+<canvas id="cosmos-canvas"></canvas>
+
+<!-- ══════════ HERO ══════════ -->
+<section id="hero">
+  <div class="hero-nebula"></div>
+  <div class="hero-vignette"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">✦ &nbsp; A cosmic celebration &nbsp; ✦</div>
+    <h1 class="hero-name">Shaganaa</h1>
+    <div class="hero-nick">( Shag )</div>
+    <div class="hero-date-badge">June 10 &nbsp;·&nbsp; Born among the stars</div>
+    <p class="hero-quote">"The universe conspired to put someone like you in my life — and I've been grateful ever since."</p>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    Begin the journey
+  </div>
+</section>
+
+<!-- ══════════ COUNTDOWN ══════════ -->
+<section id="countdown">
+  <div class="section-wrap">
+    <div class="section-tag reveal">The celestial clock</div>
+    <h2 class="section-h reveal">June 10 Approaches</h2>
+    <p class="section-sub reveal">The cosmos is counting down to celebrate you</p>
+    <div class="clock reveal" id="clock">
+      <div class="clock-unit"><div class="clock-num" id="cd-d">--</div><div class="clock-label">Days</div></div>
+      <div class="clock-sep">·</div>
+      <div class="clock-unit"><div class="clock-num" id="cd-h">--</div><div class="clock-label">Hours</div></div>
+      <div class="clock-sep">·</div>
+      <div class="clock-unit"><div class="clock-num" id="cd-m">--</div><div class="clock-label">Minutes</div></div>
+      <div class="clock-sep">·</div>
+      <div class="clock-unit"><div class="clock-num" id="cd-s">--</div><div class="clock-label">Seconds</div></div>
+    </div>
+    <div class="bday-message" id="bday-msg">✦ &nbsp; Happy Birthday, Shaganaa! &nbsp; ✦</div>
+  </div>
+</section>
+
+<!-- ══════════ MEMORIES ══════════ -->
+<section id="memories">
+  <div class="section-wrap">
+    <div class="section-tag reveal">Constellation of memories</div>
+    <h2 class="section-h reveal">What the Stars Remember</h2>
+    <p class="section-sub reveal">Every moment we shared — lit up like constellations I'll never stop looking for.</p>
+    <div class="orbit-grid">
+      <div class="mem-card" style="animation-delay:.1s"><div class="glow-dot"></div><span class="mem-icon">😂</span><div class="mem-title">When We Couldn't Stop</div><div class="mem-text">Laughing until it hurt, until nothing made sense — those were the best kinds of moments with you.</div></div>
+      <div class="mem-card" style="animation-delay:.2s"><div class="glow-dot"></div><span class="mem-icon">🌙</span><div class="mem-title">The Honest Nights</div><div class="mem-text">Conversations that went deep — no filter, no pretending. Just two souls being real with each other.</div></div>
+      <div class="mem-card" style="animation-delay:.3s"><div class="glow-dot"></div><span class="mem-icon">✨</span><div class="mem-title">The Quiet Glow</div><div class="mem-text">Just being near you was enough. Some silences say more than any words ever could.</div></div>
+      <div class="mem-card" style="animation-delay:.4s"><div class="glow-dot"></div><span class="mem-icon">🗺️</span><div class="mem-title">Every Adventure</div><div class="mem-text">Every place felt different — more alive, more worth remembering — because you were there.</div></div>
+      <div class="mem-card" style="animation-delay:.5s"><div class="glow-dot"></div><span class="mem-icon">🎵</span><div class="mem-title">Songs That Remind Me</div><div class="mem-text">Certain songs hit differently now. They carry your memory in every note, every lyric.</div></div>
+      <div class="mem-card" style="animation-delay:.6s"><div class="glow-dot"></div><span class="mem-icon">💜</span><div class="mem-title">Just Being Us</div><div class="mem-text">No performance, no pretense — just that rare, soulful thing called real friendship.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CAKE ══════════ -->
+<section id="cake-section">
+  <div class="section-wrap">
+    <div class="section-tag reveal">An interactive wish</div>
+    <h2 class="section-h reveal">Light the Candles</h2>
+    <p class="section-sub reveal" id="cake-instr">Tap each candle to light it up — then blow them all out and make a wish, Shag ✨</p>
+
+    <div class="cake-area reveal" id="cake-area">
+      <svg id="cake-svg" width="340" height="320" viewBox="0 0 340 320">
+        <defs>
+          <radialGradient id="cake1" cx="50%" cy="50%">
+            <stop offset="0%" stop-color="#3A1A6E"/>
+            <stop offset="100%" stop-color="#1E0850"/>
+          </radialGradient>
+          <radialGradient id="cake2" cx="50%" cy="50%">
+            <stop offset="0%" stop-color="#4A2080"/>
+            <stop offset="100%" stop-color="#2A0E60"/>
+          </radialGradient>
+          <radialGradient id="cake3" cx="50%" cy="50%">
+            <stop offset="0%" stop-color="#5C2890"/>
+            <stop offset="100%" stop-color="#3A1270"/>
+          </radialGradient>
+          <radialGradient id="frostG" cx="50%" cy="50%">
+            <stop offset="0%" stop-color="#9B5DE5"/>
+            <stop offset="100%" stop-color="#6C3FC5"/>
+          </radialGradient>
+          <filter id="glow-f">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <!-- plate shadow -->
+        <ellipse cx="170" cy="305" rx="100" ry="10" fill="rgba(0,0,0,0.4)"/>
+
+        <!-- tier 3 (bottom) -->
+        <rect x="60" y="220" width="220" height="75" rx="8" fill="url(#cake1)"/>
+        <rect x="60" y="220" width="220" height="14" rx="4" fill="url(#frostG)" opacity=".9"/>
+        <!-- stars decor tier3 -->
+        <text x="95" y="268" font-size="14" fill="rgba(200,168,249,.5)" font-family="serif">✦</text>
+        <text x="160" y="275" font-size="10" fill="rgba(0,194,224,.4)" font-family="serif">✦</text>
+        <text x="225" y="263" font-size="12" fill="rgba(200,168,249,.4)" font-family="serif">✦</text>
+        <text x="130" y="257" font-size="8" fill="rgba(155,93,229,.5)" font-family="serif">·</text>
+        <text x="195" y="282" font-size="8" fill="rgba(0,194,224,.4)" font-family="serif">·</text>
+
+        <!-- tier 2 -->
+        <rect x="90" y="148" width="160" height="75" rx="6" fill="url(#cake2)"/>
+        <rect x="90" y="148" width="160" height="12" rx="3" fill="url(#frostG)" opacity=".85"/>
+        <text x="115" y="196" font-size="12" fill="rgba(200,168,249,.5)" font-family="serif">✦</text>
+        <text x="175" y="202" font-size="8" fill="rgba(0,194,224,.4)" font-family="serif">✦</text>
+        <text x="215" y="190" font-size="10" fill="rgba(200,168,249,.4)" font-family="serif">✦</text>
+
+        <!-- tier 1 (top) -->
+        <rect x="115" y="88" width="110" height="63" rx="5" fill="url(#cake3)"/>
+        <rect x="115" y="88" width="110" height="10" rx="3" fill="url(#frostG)" opacity=".9"/>
+        <text x="148" y="128" font-size="10" fill="rgba(200,168,249,.5)" font-family="serif">✦</text>
+        <text x="185" y="135" font-size="8" fill="rgba(0,194,224,.4)" font-family="serif">✦</text>
+
+        <!-- CANDLES (5) -->
+        <!-- candle wicks+bodies -->
+        <g id="candle0" class="candle-g" transform="translate(130,52)" data-lit="false" style="cursor:pointer">
+          <rect x="-5" y="20" width="10" height="30" rx="2" fill="#8B6EC5"/>
+          <rect x="-5" y="20" width="10" height="6" rx="1" fill="#C8A8F9"/>
+          <line x1="0" y1="18" x2="0" y2="21" stroke="#2A1A1A" stroke-width="1.5"/>
+          <g class="flame-g" opacity="0">
+            <ellipse cx="0" cy="10" rx="5" ry="8" fill="#FFD700" filter="url(#glow-f)"/>
+            <ellipse cx="0" cy="12" rx="3" ry="5" fill="#FF8C00"/>
+            <ellipse cx="0" cy="14" rx="2" ry="3" fill="#FF4500"/>
+          </g>
+        </g>
+        <g id="candle1" class="candle-g" transform="translate(148,44)" data-lit="false" style="cursor:pointer">
+          <rect x="-5" y="20" width="10" height="30" rx="2" fill="#7A5DC5"/>
+          <rect x="-5" y="20" width="10" height="6" rx="1" fill="#C8A8F9"/>
+          <line x1="0" y1="18" x2="0" y2="21" stroke="#2A1A1A" stroke-width="1.5"/>
+          <g class="flame-g" opacity="0">
+            <ellipse cx="0" cy="10" rx="5" ry="8" fill="#FFD700" filter="url(#glow-f)"/>
+            <ellipse cx="0" cy="12" rx="3" ry="5" fill="#FF8C00"/>
+            <ellipse cx="0" cy="14" rx="2" ry="3" fill="#FF4500"/>
+          </g>
+        </g>
+        <g id="candle2" class="candle-g" transform="translate(170,40)" data-lit="false" style="cursor:pointer">
+          <rect x="-5" y="20" width="10" height="32" rx="2" fill="#9B5DE5"/>
+          <rect x="-5" y="20" width="10" height="7" rx="1" fill="#D4B8FF"/>
+          <line x1="0" y1="18" x2="0" y2="21" stroke="#2A1A1A" stroke-width="1.5"/>
+          <g class="flame-g" opacity="0">
+            <ellipse cx="0" cy="10" rx="6" ry="9" fill="#FFD700" filter="url(#glow-f)"/>
+            <ellipse cx="0" cy="12" rx="3.5" ry="6" fill="#FF8C00"/>
+            <ellipse cx="0" cy="14" rx="2" ry="3.5" fill="#FF4500"/>
+          </g>
+        </g>
+        <g id="candle3" class="candle-g" transform="translate(192,44)" data-lit="false" style="cursor:pointer">
+          <rect x="-5" y="20" width="10" height="30" rx="2" fill="#6C4FC5"/>
+          <rect x="-5" y="20" width="10" height="6" rx="1" fill="#C8A8F9"/>
+          <line x1="0" y1="18" x2="0" y2="21" stroke="#2A1A1A" stroke-width="1.5"/>
+          <g class="flame-g" opacity="0">
+            <ellipse cx="0" cy="10" rx="5" ry="8" fill="#FFD700" filter="url(#glow-f)"/>
+            <ellipse cx="0" cy="12" rx="3" ry="5" fill="#FF8C00"/>
+            <ellipse cx="0" cy="14" rx="2" ry="3" fill="#FF4500"/>
+          </g>
+        </g>
+        <g id="candle4" class="candle-g" transform="translate(210,52)" data-lit="false" style="cursor:pointer">
+          <rect x="-5" y="20" width="10" height="28" rx="2" fill="#8060C5"/>
+          <rect x="-5" y="20" width="10" height="5" rx="1" fill="#C8A8F9"/>
+          <line x1="0" y1="18" x2="0" y2="21" stroke="#2A1A1A" stroke-width="1.5"/>
+          <g class="flame-g" opacity="0">
+            <ellipse cx="0" cy="10" rx="5" ry="8" fill="#FFD700" filter="url(#glow-f)"/>
+            <ellipse cx="0" cy="12" rx="3" ry="5" fill="#FF8C00"/>
+            <ellipse cx="0" cy="14" rx="2" ry="3" fill="#FF4500"/>
+          </g>
+        </g>
+      </svg>
+      <button class="blow-btn" id="blow-btn" onclick="blowCandles()">💨 &nbsp; Blow out the candles!</button>
+      <div class="wish-after" id="wish-after">🌌 Your wish is written in the stars, Shag ✨</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ WISH WELL ══════════ -->
+<section id="wish-well">
+  <div class="section-wrap">
+    <div class="section-tag reveal">The cosmic wishing well</div>
+    <h2 class="section-h reveal">Send a Wish to Shaganaa</h2>
+    <p class="section-sub reveal">Write something from your heart — it'll float up to the stars where she can find it.</p>
+    <div class="well-wrap reveal">
+      <div class="well-box">
+        <div class="wish-input-wrap">
+          <textarea id="wish-input" rows="4" placeholder="Dear Shag, I wish you..."></textarea>
+        </div>
+        <button class="send-wish-btn" onclick="sendWish()">✦ &nbsp; Release into the cosmos</button>
+        <div class="sent-wishes" id="sent-wishes"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ LETTER ══════════ -->
+<section id="letter">
+  <div class="section-wrap">
+    <div class="section-tag reveal">From the depths of the galaxy</div>
+    <h2 class="section-h reveal">A Letter, Written in Starlight</h2>
+    <div class="letter-paper reveal">
+      <div class="letter-corner tl"></div><div class="letter-corner tr"></div>
+      <div class="letter-corner bl"></div><div class="letter-corner br"></div>
+      <div class="letter-date">June 10, 2025 &nbsp;·&nbsp; Somewhere under the same sky</div>
+      <div class="letter-salutation">Dear Shaganaa,</div>
+      <div class="letter-body">
+        <p>There are people who pass through your life like comets — brilliant and fast and gone. And then there are people like you, Shag. <em>Constant. Warm. Worth looking up for.</em></p>
+        <p>I couldn't be there today in person, and I've sat with that feeling for a while now. But I want you to know — the distance doesn't dim a single thing. Not the memories, not the care, not the way you've mattered to me.</p>
+        <p>I think about the moments we had. The laughs that came out of nothing and spiralled into something ridiculous. The conversations that started casual and somehow landed somewhere real. <em>The quiet moments where nothing needed to be said</em> and everything was fine exactly as it was.</p>
+        <p>You have a way of making people feel like they matter — not because you perform it, but because you genuinely mean it. That's rare, Shag. Rarer than you probably realise.</p>
+        <p>I miss you. Not dramatically — just that steady, low hum of <em>I wish she were here</em> that shows up in small moments throughout the day.</p>
+        <p>But today is yours. All of it. I hope it's soft and full and exactly what you need. I hope someone makes you laugh until you can't breathe. I hope you feel, even for just a moment, <em>how loved you truly are.</em></p>
+        <p>Happy Birthday, Shaganaa. You deserve every beautiful thing the universe has to offer.</p>
+      </div>
+      <div class="letter-sign">With so much love,<br><em style="font-size:1.5rem;color:var(--lavender)">Your Best Friend 💜</em></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FINAL ══════════ -->
+<section id="final">
+  <div class="section-wrap">
+    <div class="section-tag reveal">✦ &nbsp; always &nbsp; ✦</div>
+    <div class="final-name reveal">Happy Birthday<br>Shaganaa</div>
+    <p class="final-p reveal">May this year bring you adventures that take your breath away, friendships that hold you steady, and quiet moments that feel like home.</p>
+    <p class="final-p reveal">The stars have always known your name. Tonight they sing it.</p>
+    <div class="final-sign reveal">✦ &nbsp; Here's to you, Shag &nbsp; ✦</div>
+  </div>
+</section>
+
+<script>
+// ── CURSOR ──
+const cur = document.getElementById('cursor');
+const trail = document.getElementById('cursor-trail');
+let mx=0,my=0,tx=0,ty=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cur.style.left=mx+'px';cur.style.top=my+'px';
+});
+setInterval(()=>{
+  tx+=(mx-tx)*.15;ty+=(my-ty)*.15;
+  trail.style.left=tx+'px';trail.style.top=ty+'px';
+},16);
+
+// ── GALAXY CANVAS ──
+const canvas=document.getElementById('cosmos-canvas');
+const ctx=canvas.getContext('2d');
+let W,H,stars=[];
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight}
+resize();window.addEventListener('resize',resize);
+function initStars(){
+  stars=[];
+  for(let i=0;i<280;i++){
+    stars.push({
+      x:Math.random()*W,y:Math.random()*H,
+      r:Math.random()*1.8+.2,
+      op:Math.random()*.7+.1,
+      spd:Math.random()*.3+.05,
+      pulse:Math.random()*Math.PI*2,
+      pspd:Math.random()*.02+.005,
+      color:Math.random()>.7?`rgba(0,194,224,`:`rgba(200,168,249,`
+    });
+  }
+}
+initStars();
+// nebula blobs
+const blobs=[
+  {x:.25,y:.4,rx:.35,ry:.25,c:'rgba(108,63,197,',op:.06},
+  {x:.75,y:.6,rx:.3,ry:.3,c:'rgba(45,125,210,',op:.05},
+  {x:.5,y:.2,rx:.2,ry:.15,c:'rgba(247,37,133,',op:.03},
+  {x:.3,y:.8,rx:.25,ry:.2,c:'rgba(155,93,229,',op:.04},
+];
+let t=0;
+function drawFrame(){
+  ctx.clearRect(0,0,W,H);
+  // nebula
+  blobs.forEach(b=>{
+    const grd=ctx.createRadialGradient(b.x*W,b.y*H,0,b.x*W,b.y*H,Math.max(b.rx*W,b.ry*H));
+    grd.addColorStop(0,b.c+(b.op*(1+Math.sin(t*.003)*.3))+')');
+    grd.addColorStop(1,'transparent');
+    ctx.beginPath();ctx.ellipse(b.x*W,b.y*H,b.rx*W,b.ry*H,0,0,Math.PI*2);
+    ctx.fillStyle=grd;ctx.fill();
+  });
+  // stars
+  stars.forEach(s=>{
+    s.pulse+=s.pspd;
+    const op=s.op*(0.6+0.4*Math.sin(s.pulse));
+    ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fillStyle=s.color+op+')';ctx.fill();
+    s.y+=s.spd;if(s.y>H){s.y=0;s.x=Math.random()*W}
+  });
+  t++;requestAnimationFrame(drawFrame);
+}
+drawFrame();
+
+// ── SHOOTING STARS ──
+function spawnShoot(){
+  const el=document.createElement('div');
+  el.className='shooting-star';
+  const len=Math.random()*200+100;
+  el.style.cssText=`width:${len}px;top:${Math.random()*50}vh;left:-${len+20}px;--dur:${(Math.random()*2+1.5).toFixed(1)}s;--delay:0s;--dy:${(Math.random()*60+20).toFixed(0)}px`;
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),(parseFloat(el.style.getPropertyValue('--dur'))+1)*1000);
+}
+setInterval(spawnShoot,3500);
+setTimeout(spawnShoot,500);
+
+// ── COUNTDOWN ──
+function pad(n){return String(n).padStart(2,'0')}
+function tick(){
+  const now=new Date();
+  const bd=new Date(now.getFullYear(),5,10);
+  if(now>bd)bd.setFullYear(bd.getFullYear()+1);
+  const diff=bd-now;
+  if(diff<=0){
+    document.getElementById('clock').style.display='none';
+    const msg=document.getElementById('bday-msg');
+    msg.style.display='block';
+    launchConfetti();return;
+  }
+  const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000);
+  const m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);
+  const se=document.getElementById('cd-s');
+  const prev=se.textContent;
+  document.getElementById('cd-d').textContent=pad(d);
+  document.getElementById('cd-h').textContent=pad(h);
+  document.getElementById('cd-m').textContent=pad(m);
+  se.textContent=pad(s);
+  if(prev!==pad(s)){se.style.transform='scale(1.15)';setTimeout(()=>se.style.transform='scale(1)',150)}
+}
+tick();setInterval(tick,1000);
+
+// ── CANDLE INTERACTION ──
+let litCount=0;
+const flickers=[];
+document.querySelectorAll('.candle-g').forEach((g,i)=>{
+  g.addEventListener('click',()=>{
+    if(g.dataset.lit==='true')return;
+    g.dataset.lit='true';
+    const flame=g.querySelector('.flame-g');
+    flame.style.transition='opacity .3s';
+    flame.style.opacity='1';
+    // flickering animation
+    const id=setInterval(()=>{
+      if(g.dataset.lit!=='true'){flame.style.opacity='0';clearInterval(id);return}
+      flame.style.transform=`scale(${.85+Math.random()*.3}) rotate(${-5+Math.random()*10}deg)`;
+    },120);
+    flickers.push(id);
+    litCount++;
+    // spawn music notes on each light
+    spawnNotes(3);
+    if(litCount===5){
+      document.getElementById('blow-btn').style.display='block';
+      document.getElementById('cake-instr').textContent='All candles are lit! ✨ Now make a wish and blow them out!';
+    }
+  });
+});
+
+function blowCandles(){
+  document.querySelectorAll('.candle-g').forEach(g=>{
+    g.dataset.lit='false';
+    const flame=g.querySelector('.flame-g');
+    flame.style.transition='opacity .5s';
+    flame.style.opacity='0';
+  });
+  flickers.forEach(clearInterval);
+  litCount=0;
+  document.getElementById('blow-btn').style.display='none';
+  document.getElementById('cake-instr').style.display='none';
+  document.getElementById('wish-after').style.display='block';
+  launchConfetti();
+  spawnNotes(20);
+}
+
+// ── MUSIC NOTES ──
+const noteChars=['♩','♪','♫','♬','♭','♮'];
+function spawnNotes(count){
+  for(let i=0;i<count;i++){
+    setTimeout(()=>{
+      const n=document.createElement('div');
+      n.className='music-note';
+      const sx=30+Math.random()*window.innerWidth*.7;
+      const sy=30+Math.random()*window.innerHeight*.5;
+      const nx=(Math.random()*200-100).toFixed(0)+'px';
+      const ny=(-80-Math.random()*120).toFixed(0)+'px';
+      const nr=(Math.random()*60-30).toFixed(0)+'deg';
+      n.textContent=noteChars[Math.floor(Math.random()*noteChars.length)];
+      n.style.cssText=`left:${sx}px;top:${sy}px;--ns:${(1.2+Math.random()*1.2).toFixed(1)}rem;--nd:${(1.5+Math.random()*1.5).toFixed(1)}s;--ndelay:${(Math.random()*.5).toFixed(2)}s;--nx:${nx};--ny:${ny};--nr:${nr}`;
+      document.body.appendChild(n);
+      setTimeout(()=>n.remove(),3500);
+    },i*120);
+  }
+}
+
+// ── WISHING WELL ──
+const defaultWishes=['I wish you a year full of laughter and light 🌟','May every dream you hold find its way to you ✨','I wish you peace, joy, and all the love you deserve 💜','May the cosmos shower you with beautiful surprises 🌌'];
+let wishIdx=0;
+function sendWish(){
+  const inp=document.getElementById('wish-input');
+  const text=inp.value.trim()||defaultWishes[wishIdx++%defaultWishes.length];
+  if(!text)return;
+  const container=document.getElementById('sent-wishes');
+  const item=document.createElement('div');
+  item.className='sent-wish-item';
+  item.innerHTML=`<span class="wish-star">✦</span><span>${text}</span>`;
+  container.prepend(item);
+  inp.value='';
+  spawnNotes(5);
+  // float a star from button
+  const btn=document.querySelector('.send-wish-btn');
+  const rect=btn.getBoundingClientRect();
+  for(let i=0;i<8;i++){
+    setTimeout(()=>{
+      const s=document.createElement('div');
+      s.style.cssText=`position:fixed;left:${rect.left+rect.width/2}px;top:${rect.top}px;pointer-events:none;z-index:9999;font-size:1.2rem;animation:note-float 2s ease forwards;--nx:${(Math.random()*160-80).toFixed(0)}px;--ny:-${(80+Math.random()*80).toFixed(0)}px;--nr:${(Math.random()*40-20).toFixed(0)}deg;--nd:2s;--ndelay:0s`;
+      s.textContent='✦';s.style.color='var(--lavender)';
+      document.body.appendChild(s);
+      setTimeout(()=>s.remove(),2500);
+    },i*80);
+  }
+}
+
+// ── CONFETTI ──
+function launchConfetti(){
+  const colors=['#9B5DE5','#C8A8F9','#2D7DD2','#00C2E0','#F72585','#FFD700','#FF6B9D','#6C3FC5'];
+  for(let i=0;i<120;i++){
+    setTimeout(()=>{
+      const c=document.createElement('div');
+      c.className='conf';
+      const isRound=Math.random()>.5;
+      c.style.cssText=`
+        left:${Math.random()*100}vw;
+        top:-10px;
+        width:${Math.random()*10+5}px;
+        height:${Math.random()*10+5}px;
+        background:${colors[Math.floor(Math.random()*colors.length)]};
+        --cr:${isRound?'50%':'2px'};
+        --cd:${(Math.random()*2+2).toFixed(1)}s;
+        --cr2:${(Math.random()*720).toFixed(0)}deg;
+        --cx:${(Math.random()*200-100).toFixed(0)}px;
+        animation-delay:${(Math.random()*.5).toFixed(2)}s;
+      `;
+      document.body.appendChild(c);
+      setTimeout(()=>c.remove(),5000);
+    },i*40);
+  }
+}
+
+// ── SCROLL REVEAL ──
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      if(e.target.classList.contains('mem-card'))e.target.style.animation=`card-pop .7s cubic-bezier(.34,1.56,.64,1) ${e.target.style.animationDelay} forwards`;
+    }
+  });
+},{threshold:.12});
+document.querySelectorAll('.reveal,.mem-card').forEach(el=>obs.observe(el));
+
+// ambient notes every 8s
+setInterval(()=>spawnNotes(2),8000);
+</script>
+</body>
+</html>
